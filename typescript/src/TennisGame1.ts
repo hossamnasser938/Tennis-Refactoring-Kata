@@ -40,20 +40,34 @@ export class TennisGame1 implements TennisGame {
     }
   }
 
+  getWonScore() {
+    if (this.m_score1 > this.m_score2) return `Win for ${PLAYER_1_LABEL}`;
+    return `Win for ${PLAYER_2_LABEL}`;
+  }
+
+  getAdvantageScore() {
+    if (this.m_score1 > this.m_score2) return `Advantage ${PLAYER_1_LABEL}`;
+    return `Advantage ${PLAYER_2_LABEL}`;
+  }
+
+  getStandardScoring() {
+    let score = this.normalScoreToTennisScore(this.m_score1);
+    score += "-";
+    score += this.normalScoreToTennisScore(this.m_score2);
+    return score;
+  }
+
   getScore(): string {
     if (this.m_score1 === this.m_score2) {
-      return this.getDrawScore(this.m_score1);
+      return this.getDrawScore();
     } else if (this.m_score1 >= 4 || this.m_score2 >= 4) {
-      const minusResult: number = this.m_score1 - this.m_score2;
-      if (minusResult === 1) return `Advantage ${PLAYER_1_LABEL}`;
-      else if (minusResult === -1) return `Advantage ${PLAYER_2_LABEL}`;
-      else if (minusResult >= 2) return `Win for ${PLAYER_1_LABEL}`;
-      else return `Win for ${PLAYER_2_LABEL}`;
+      const diff: number = Math.abs(this.m_score1 - this.m_score2);
+      if (diff === 1) {
+        return this.getAdvantageScore();
+      }
+      return this.getWonScore();
     } else {
-      let score = this.normalScoreToTennisScore(this.m_score1);
-      score += "-";
-      score += this.normalScoreToTennisScore(this.m_score2);
-      return score;
+      return this.getStandardScoring();
     }
   }
 }
