@@ -1,70 +1,73 @@
-import { TennisGame } from './TennisGame';
+import { TennisGame } from "./TennisGame";
+
+const PLAYER_1_LABEL = "player1";
+const PLAYER_2_LABEL = "player2";
 
 export class TennisGame1 implements TennisGame {
   private m_score1: number = 0;
   private m_score2: number = 0;
-  private player1Name: string;
-  private player2Name: string;
 
-  constructor(player1Name: string, player2Name: string) {
-    this.player1Name = player1Name;
-    this.player2Name = player2Name;
-  }
+  constructor() {}
 
   wonPoint(playerName: string): void {
-    if (playerName === 'player1')
-      this.m_score1 += 1;
-    else
-      this.m_score2 += 1;
+    if (playerName === PLAYER_1_LABEL) this.m_score1 += 1;
+    else this.m_score2 += 1;
+  }
+
+  normalScoreToTennisScore(normalScore: number) {
+    switch (normalScore) {
+      case 0:
+        return "Love";
+      case 1:
+        return "Fifteen";
+      case 2:
+        return "Thirty";
+      default:
+        return "Forty";
+    }
+  }
+
+  getDrawScore() {
+    switch (this.m_score1) {
+      case 0:
+        return "Love-All";
+      case 1:
+        return "Fifteen-All";
+      case 2:
+        return "Thirty-All";
+      default:
+        return "Deuce";
+    }
+  }
+
+  getWonScore() {
+    if (this.m_score1 > this.m_score2) return `Win for ${PLAYER_1_LABEL}`;
+    return `Win for ${PLAYER_2_LABEL}`;
+  }
+
+  getAdvantageScore() {
+    if (this.m_score1 > this.m_score2) return `Advantage ${PLAYER_1_LABEL}`;
+    return `Advantage ${PLAYER_2_LABEL}`;
+  }
+
+  getStandardScoring() {
+    let score = this.normalScoreToTennisScore(this.m_score1);
+    score += "-";
+    score += this.normalScoreToTennisScore(this.m_score2);
+    return score;
   }
 
   getScore(): string {
-    let score: string = '';
-    let tempScore: number = 0;
     if (this.m_score1 === this.m_score2) {
-      switch (this.m_score1) {
-        case 0:
-          score = 'Love-All';
-          break;
-        case 1:
-          score = 'Fifteen-All';
-          break;
-        case 2:
-          score = 'Thirty-All';
-          break;
-        default:
-          score = 'Deuce';
-          break;
-
+      return this.getDrawScore();
+    } else if (this.m_score1 >= 4 || this.m_score2 >= 4) {
+      const diff: number = Math.abs(this.m_score1 - this.m_score2);
+      if (diff === 1) {
+        return this.getAdvantageScore();
       }
+      return this.getWonScore();
+    } else {
+      return this.getStandardScoring();
     }
-    else if (this.m_score1 >= 4 || this.m_score2 >= 4) {
-      const minusResult: number = this.m_score1 - this.m_score2;
-      if (minusResult === 1) score = 'Advantage player1';
-      else if (minusResult === -1) score = 'Advantage player2';
-      else if (minusResult >= 2) score = 'Win for player1';
-      else score = 'Win for player2';
-    }
-    else {
-      for (let i = 1; i < 3; i++) {
-        if (i === 1) tempScore = this.m_score1;
-        else { score += '-'; tempScore = this.m_score2; }
-        switch (tempScore) {
-          case 0:
-            score += 'Love';
-            break;
-          case 1:
-            score += 'Fifteen';
-            break;
-          case 2:
-            score += 'Thirty';
-            break;
-          case 3:
-            score += 'Forty';
-            break;
-        }
-      }
-    }
-    return score;
   }
 }
