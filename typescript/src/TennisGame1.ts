@@ -41,20 +41,19 @@ export class TennisGame1 implements TennisGame {
   }
 
   getScore(): string {
-    let score: string = "";
     if (this.m_score1 === this.m_score2) {
       return this.getDrawScore(this.m_score1);
     } else if (this.m_score1 >= 4 || this.m_score2 >= 4) {
       const minusResult: number = this.m_score1 - this.m_score2;
-      if (minusResult === 1) score = `Advantage ${PLAYER_1_LABEL}`;
-      else if (minusResult === -1) score = `Advantage ${PLAYER_2_LABEL}`;
-      else if (minusResult >= 2) score = `Win for ${PLAYER_1_LABEL}`;
-      else score = `Win for ${PLAYER_2_LABEL}`;
+      if (minusResult === 1) return `Advantage ${PLAYER_1_LABEL}`;
+      else if (minusResult === -1) return `Advantage ${PLAYER_2_LABEL}`;
+      else if (minusResult >= 2) return `Win for ${PLAYER_1_LABEL}`;
+      else return `Win for ${PLAYER_2_LABEL}`;
     } else {
-      score += this.normalScoreToTennisScore(this.m_score1);
+      let score = this.normalScoreToTennisScore(this.m_score1);
       score += "-";
       score += this.normalScoreToTennisScore(this.m_score2);
+      return score;
     }
-    return score;
   }
 }
