@@ -42,7 +42,6 @@ export class TennisGame1 implements TennisGame {
 
   getScore(): string {
     let score: string = "";
-    let tempScore: number = 0;
     if (this.m_score1 === this.m_score2) {
       return this.getDrawScore(this.m_score1);
     } else if (this.m_score1 >= 4 || this.m_score2 >= 4) {
