@@ -27,8 +27,8 @@ export class TennisGame1 implements TennisGame {
     }
   }
 
-  getDrawScore(drawScore: number) {
-    switch (drawScore) {
+  getDrawScore() {
+    switch (this.m_score1) {
       case 0:
         return "Love-All";
       case 1:
